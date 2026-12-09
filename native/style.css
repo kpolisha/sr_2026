@@ -1,5 +1,6 @@
 body{
-    background-color: rgb(115, 139, 219);
+    margin: 0;
+    background-color: rgb(246, 246, 246);
     display: flex;
     flex-direction: column;
 }
@@ -18,14 +19,155 @@ body{
     height: fit-content;
     flex-direction: column;
     padding: 24px;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 0 15px rgba(52, 52, 52, 0.47);
 }
 
 .outline {
-    border: solid 1px rgb(69, 17, 200);
-    border-radius: 8px;
+    border: solid 1px rgb(255, 255, 255);
+    border-radius: 0px;
 }
 
 .cardheader {
-    padding: 0px;
+    padding-bottom: 14px;
     margin: 0px;
+    text-align: center;
+}
+
+.button_google {
+    padding: 5px;
+    margin: 2px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: rgb(255, 255, 255);
+    background: linear-gradient(90deg, rgb(237, 142, 48) 5%, rgb(251, 5, 5) 35%, rgb(230, 71, 196) 95%);
+    border: none;
+}
+
+.button_google:hover {
+    box-shadow: 0 0 5px rgba(251, 5, 5, 0.5);
+}
+
+.button_vk {
+    padding: 5px;
+    margin: 2px;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: rgb(255, 255, 255);
+    background: rgb(0, 119, 255);
+    border: none;
+}
+
+.button_vk:hover {
+    box-shadow: 0 0 5px rgba(0, 119, 255, 0.5);
+}
+
+input[type="email"] {
+    font-size: 12px;
+    padding: 5px;
+    margin: 2px;
+    margin-bottom: 10px;
+}
+
+input[type="password"] {
+    font-size: 12px;
+    padding: 5px;
+    margin: 2px;
+    margin-bottom: 10px;
+}
+
+input[type="checkbox"] {
+    font-size: 10px;
+}
+
+#text_checkbox {
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.text_login_password {
+    font-size: 13px;
+}
+
+.button {
+    padding: 5px;
+    margin: 2px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: rgb(255, 255, 255);
+    background: rgb(223, 90, 235);
+    border: none;
+}
+
+.button:hover {
+    box-shadow: 0 0 15px rgba(223, 90, 235, 0.5);
+}
+
+.header {
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    width: 100%;
+    border-bottom: solid 1px rgb(52, 52, 52);
+    box-shadow: 0 0 15px rgba(52, 52, 52, 0.47);
+}
+
+.text_header {
+    text-decoration: none;
+    margin: 2px;
+    font-size: 13px;
+}
+
+.text_header:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border-top: solid 1px rgb(52, 52, 52);
+    box-shadow: 0 0 15px rgba(52, 52, 52, 0.47);
+}
+
+.text_footer {
+    text-decoration: none;
+    margin: 2px;
+    font-size: 13px;
+}
+
+.text_footer:hover {
+    text-decoration: underline;
+}
+
+#glow {
+    background: linear-gradient(90deg, rgb(65, 13, 232), rgb(219, 8, 128));
+    background-size: 200% 100%;
+    animation: gradient 5s linear infinite;
+}
+
+@keyframes gradient {
+    0% { 
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+input[aria-invalid="true"] {
+    border-color: rgb(192, 3, 3);
+    animation: shake 0.1s;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
 }

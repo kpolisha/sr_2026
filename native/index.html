@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
     <head>
         <title>
@@ -6,20 +7,29 @@
         <link rel="stylesheet" href="./style.css"/>
     </head>
     <body>
-        <header>шапка</header>
+        <header class="header">
+            <img src="logo.jpeg" alt="Логотип" width="40" height="40">
+            <p class="text_header"> Поддержка </p>
+        </header>
         <main class="main">
             <div class="card outline">
-                <h4 class="cardheader"> Sign in </h4>
-                <button> Войти через MAX </button>
-                <button> Войти через ЛК ВШЭ </button>
-                <h4> Использовать пароль </h4>
-                <input type="email"/>
-                <input type="password"/>
-                <input type="checkbox"/>
-                <label> Запомнить меня </label>
-                <button> Войти </button>
+                <h4 class="cardheader"> Вход </h4>
+                <button class="button_vk"> Войти через ВКонтакте </button>
+                <button class="button_google"> Войти через Яндекс </button>
+                <label for="login" class="text_login_password"> Логин </label>
+                <input type="email" id="login" autocomplete="email" placeholder="Введите логин" required aria-describedby="login-error">
+                <label for="password" class="text_login_password"> Пароль </label>
+                <input type="password" id="password" autocomplete="current-password" placeholder="Введите пароль" required aria-describedby="password-error">
+                <label id="text_checkbox"> 
+                    <input type="checkbox" id="checkbox"> Сохранить сессию 
+                </label>
+                <button class="button" id="glow"> Войти </button>
+                <p id="message" class="message"></p>
             </div>
         </main>
-        <footer>подвал</footer>
+        <footer class="footer">
+            <nav class="text_footer"> О нас </nav>
+            <nav class="text_footer"> Контакты </nav>
+        </footer>
     </body>
 </html>

@@ -13,7 +13,237 @@ body{
     flex-direction: column;
     align-items: center;
 }
+body{
+    margin: 0;
+    min-height: 100vh;
+    background-color: rgb(246, 246, 246);
+    display: flex;
+    flex-direction: column;
+}
 
+.main {
+    flex: 1;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card {
+    width: 20%;
+    display: flex;
+    height: fit-content;
+    flex-direction: column;
+    padding: 24px;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 0 15px rgba(52, 52, 52, 0.47);
+}
+
+.outline {
+    border: solid 1px rgb(255, 255, 255);
+    border-radius: 0px;
+}
+
+.cardheader {
+    padding-bottom: 14px;
+    margin: 0px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 20px;
+    color:rgb(0, 0, 0);
+}
+
+.button_yandex {
+    padding: 5px;
+    margin: 2px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: rgb(255, 255, 255);
+    background: linear-gradient(90deg, rgb(237, 142, 48) 5%, rgb(251, 5, 5) 35%, rgb(230, 71, 196) 95%);
+    border: none;
+}
+
+.button_yandex:hover {
+    box-shadow: 0 0 5px rgba(251, 5, 5, 0.5);
+    transition: box-shadow .5s;
+}
+
+.button_vk {
+    padding: 5px;
+    margin: 2px;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: rgb(255, 255, 255);
+    background: rgb(0, 119, 255);
+    border: none;
+}
+
+.button_vk:hover {
+    box-shadow: 0 0 5px rgba(0, 119, 255, 0.5);
+    transition: box-shadow .5s;
+}
+
+input[type="text"] {
+    font-size: 12px;
+    padding: 5px;
+    margin: 2px;
+    margin-bottom: 10px;
+}
+
+input[type="password"] {
+    font-size: 12px;
+    padding: 5px;
+    margin: 2px;
+    margin-bottom: 10px;
+}
+
+input[type="checkbox"] {
+    width: 13px;
+    height: 13px;
+    accent-color: rgb(214, 19, 133);
+}
+
+#text_checkbox {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.text_login_password {
+    font-size: 13px;
+}
+
+.button {
+    padding: 5px;
+    margin: 2px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: rgb(255, 255, 255);
+    background: rgb(223, 90, 235);
+    border: none;
+}
+
+.button:hover {
+    box-shadow: 0 0 15px rgba(223, 90, 235, 0.5);
+    transition: box-shadow .5s;
+}
+
+.header {
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    width: 100%;
+    border-bottom: solid 1px rgb(52, 52, 52);
+    box-shadow: 0 0 15px rgba(52, 52, 52, 0.47);
+}
+
+.text_header {
+    text-decoration: none;
+    margin: 2px;
+    font-size: 13px;
+    color: black;
+}
+
+.text_header:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border-top: solid 1px rgb(52, 52, 52);
+    box-shadow: 0 0 15px rgba(52, 52, 52, 0.47);
+}
+
+.text_footer {
+    text-decoration: none;
+    margin: 2px;
+    font-size: 13px;
+    color: black;
+}
+
+.text_footer:hover {
+    text-decoration: underline;
+}
+
+#glow {
+    background: linear-gradient(90deg, rgb(65, 13, 232), rgb(219, 8, 128));
+    background-size: 200% 100%;
+    animation: gradient 5s linear infinite;
+}
+
+@keyframes gradient {
+    0% { 
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+input[aria-invalid="true"] {
+    border-color: rgb(192, 3, 3);
+    animation: shake 0.1s;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@media (max-width: 1024px) {
+    .card {
+        width: 50%;
+    }
+}
+
+@media (max-width: 600px) {
+    .card {
+        width: 90%;
+    }
+}
+
+.confetti-layer {
+    position: fixed;
+    pointer-events: none;
+    inset: 0;
+}
+
+.confetti {
+    position: absolute;
+    animation: fall;
+    top: -10px;
+}
+
+@keyframes fall {
+    0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(var(--dx, 0px), 100vh, 0) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.error {
+    font-size: 13px;
+    color: rgb(225, 12, 12);
+}
+
+.success {
+    font-size: 13px;
+    color: rgb(10, 159, 30);
+}
 .card {
     width: 20%;
     display: flex;

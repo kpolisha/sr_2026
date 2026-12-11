@@ -84,8 +84,14 @@ input[type="password"] {
     margin-bottom: 10px;
 }
 
+input[type="checkbox"] {
+    width: 13px;
+    height: 13px;
+    accent-color: rgb(214, 19, 133);
+}
+
 #text_checkbox {
-    font-size: 10px;
+    font-size: 12px;
     display: flex;
     align-items: center;
 }

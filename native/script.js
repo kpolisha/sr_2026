@@ -82,7 +82,6 @@ form.addEventListener('submit', (event) => {
     } else {
         localStorage.removeItem('user');
     }
-    check(login.value, password.value);
 });
 
 

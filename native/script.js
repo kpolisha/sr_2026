@@ -42,7 +42,6 @@ function setError(input, message) {
     } else {
         input.removeAttribute('aria-invalid');
     }
-
 }
 
 function setMessage(text, style) {
@@ -53,9 +52,11 @@ function setMessage(text, style) {
 login.addEventListener('input', () => setError(login, ''));
 password.addEventListener('input', () => setError(password, ''));
 
-const loginSaved = localStorage.getItem('loginSaved');
-if (loginSaved) {
-    login.value = loginSaved;
+const savedUser = localStorage.getItem('user');
+if (savedUser) {
+    const user = JSON.parse(savedUser);
+    login.value = user.login;
+    password.value = user.password;
     checkbox.checked = true;
 }
 
@@ -76,11 +77,11 @@ form.addEventListener('submit', (event) => {
     if (!check(login.value, password.value)) return;
     
     if (checkbox.checked) {
-        localStorage.setItem('loginSaved', login.value);
+        const user = { login: login.value, password: password.value };
+        localStorage.setItem('user', JSON.stringify(user));
     } else {
-        localStorage.removeItem('loginSaved');
+        localStorage.removeItem('user');
     }
-
     check(login.value, password.value);
 });
 

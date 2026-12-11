@@ -12,20 +12,22 @@
             <p class="text_header"> Поддержка </p>
         </header>
         <main class="main">
-            <div class="card outline">
+            <form class="card outline">
                 <h4 class="cardheader"> Вход </h4>
-                <button class="button_vk"> Войти через ВКонтакте </button>
-                <button class="button_google"> Войти через Яндекс </button>
+                <button class="button_vk" type="button"> Войти через ВКонтакте </button>
+                <button class="button_yandex" type="button"> Войти через Яндекс </button>
                 <label for="login" class="text_login_password"> Логин </label>
-                <input type="email" id="login" autocomplete="email" placeholder="Введите логин" required aria-describedby="login-error">
+                <input type="text" id="login" autocomplete="username" placeholder="Введите логин" required aria-describedby="login-error">
+                <span id="login-error" role="alert" aria-live="polite"></span>
                 <label for="password" class="text_login_password"> Пароль </label>
                 <input type="password" id="password" autocomplete="current-password" placeholder="Введите пароль" required aria-describedby="password-error">
+                <span id="password-error" role="alert" aria-live="polite"></span>
                 <label id="text_checkbox"> 
                     <input type="checkbox" id="checkbox"> Сохранить сессию 
                 </label>
                 <button class="button" id="glow"> Войти </button>
                 <p id="message" class="message"></p>
-            </div>
+            </form>
         </main>
         <footer class="footer">
             <nav class="text_footer"> О нас </nav>

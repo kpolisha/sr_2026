@@ -1,7 +1,7 @@
-const login = document.GetElementById('login');
-const password = document.GetElementById('password');
-const checkbox = document.GetElementById('checkbox');
-const message = document.GetElementById('message');
+const login = document.getElementById('login');
+const password = document.getElementById('password');
+const checkbox = document.getElementById('checkbox');
+const message = document.getElementById('message');
 const LOGIN = 'login123';
 const PASSWORD = 'password159';
 
@@ -16,6 +16,7 @@ function loginValidation(login) {
     if (!isValid.test(login)) {
         return 'Логин может содержать только буквы и цифры!';
     }
+    return '';
 }
 
 const passwordValidation = (password) => {
@@ -29,9 +30,10 @@ const passwordValidation = (password) => {
     if (!isValid.test(password)) {
         return 'Пароль может содержать только буквы и цифры!';
     }
+    return '';
 }
 
-function error(input, message) {
+function setError(input, message) {
     const errorEl = document.getElementById(`${input.id}-error`);
     errorEl.textContent = message;
     if (message) {
@@ -42,11 +44,11 @@ function error(input, message) {
 
 }
 
-function getMessage(text, type) {
+function setMessage(text, type) {
     message.textContent = text;
     message.className = `message ${type}`;
 }
 
-login.addEventListener('input', () => showError(inputLogin, ''));
-password.addEventListener('input', () => showError(inputPassword, ''));
+login.addEventListener('input', () => setError(login, ''));
+password.addEventListener('input', () => setError(password, ''));
 

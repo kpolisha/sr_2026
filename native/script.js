@@ -1,9 +1,10 @@
+const form = document.getElementById('form');
 const login = document.getElementById('login');
 const password = document.getElementById('password');
 const checkbox = document.getElementById('checkbox');
 const message = document.getElementById('message');
 const LOGIN = 'login123';
-const PASSWORD = 'password159';
+const PASSWORD = 'password123';
 
 function loginValidation(login) {
     const isValid = /^[a-zA-Z0-9]+$/;
@@ -44,11 +45,83 @@ function setError(input, message) {
 
 }
 
-function setMessage(text, type) {
+function setMessage(text, style) {
     message.textContent = text;
-    message.className = `message ${type}`;
+    message.className = `message ${style}`;
 }
 
 login.addEventListener('input', () => setError(login, ''));
 password.addEventListener('input', () => setError(password, ''));
 
+const loginSaved = localStorage.getItem('loginSaved');
+if (loginSaved) {
+    login.value = loginSaved;
+    checkbox.checked = true;
+}
+
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const loginError = loginValidation(login.value);
+    const passwordError = passwordValidation(password.value);
+
+    setError(login, loginError);
+    setError(password, passwordError);
+
+    if (loginError || passwordError) {
+        setMessage('Исправьте ошибки в форме', 'error');
+        return;
+    }
+
+    if (!check(login.value, password.value)) return;
+    
+    if (checkbox.checked) {
+        localStorage.setItem('loginSaved', login.value);
+    } else {
+        localStorage.removeItem('loginSaved');
+    }
+
+    check(login.value, password.value);
+});
+
+
+function check(login, password) {
+    if ((login == LOGIN) && (password == PASSWORD)) {
+        setMessage('Успешный вход', 'success');
+        confetti();
+        return true;
+    }
+    setMessage('Неверный логин или пароль', 'error');
+    return false;
+}
+
+function confetti(count = 120, duration = 3000) {
+    const layer = document.createElement('div');
+    layer.className = 'confetti-layer';
+    document.body.appendChild(layer);
+
+    const colors = ['#580cda', '#b15aeb', '#e40a1c', '#f49828',
+                    '#1c26df', '#799bdd', '#bfff00'];
+
+    for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti';
+
+        const size = 5 + Math.random() * 5;
+        const left = Math.random() * 100;
+        const dx = (Math.random() - 0.5) * 200;
+        const delay = Math.random() * 200;
+        const fall = duration + Math.random() * 1000;
+
+        piece.style.left = left + 'vw';
+        piece.style.width = size + 'px';
+        piece.style.height = (size * 0.5) + 'px';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty('--dx', dx + 'px');
+        piece.style.animationDuration = fall + 'ms';
+        piece.style.animationDelay = delay + 'ms';
+
+        layer.appendChild(piece);
+    }
+    setTimeout(() => layer.remove(), duration + 2000);
+}

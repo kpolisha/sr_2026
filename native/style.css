@@ -35,6 +35,11 @@ body{
     text-align: center;
 }
 
+h1 {
+    font-size: 20px;
+    color:rgb(0, 0, 0);
+}
+
 .button_yandex {
     padding: 5px;
     margin: 2px;
@@ -117,6 +122,7 @@ input[type="password"] {
     text-decoration: none;
     margin: 2px;
     font-size: 13px;
+    color: black;
 }
 
 .text_header:hover {
@@ -135,6 +141,7 @@ input[type="password"] {
     text-decoration: none;
     margin: 2px;
     font-size: 13px;
+    color: black;
 }
 
 .text_footer:hover {
@@ -182,4 +189,37 @@ input[aria-invalid="true"] {
     .card {
         width: 90%;
     }
+}
+
+.confetti-layer {
+    position: fixed;
+    pointer-events: none;
+    inset: 0;
+}
+
+.confetti {
+    position: absolute;
+    animation: fall;
+    top: -10px;
+}
+
+@keyframes fall {
+    0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(var(--dx, 0px), 100vh, 0) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.error {
+    font-size: 13px;
+    color: rgb(225, 12, 12);
+}
+
+.success {
+    font-size: 13px;
+    color: rgb(10, 159, 30);
 }

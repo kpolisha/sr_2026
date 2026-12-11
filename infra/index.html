@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <html lang="ru">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Форма авторизации 
+        </title>
+        <link rel="stylesheet" href="./style.css"/>
+        <script src="./script.js" defer></script>
+    </head>
+    <body>
+        <header class="header">
+            <img src="logo.jpeg" alt="Логотип" width="40" height="40">
+            <a href="/" class="text_header"> Поддержка </a>
+        </header>
+        <main class="main">
+            <form class="card outline" id="form">
+                <h1 class="cardheader"> Вход </h1>
+                <button class="button_vk" type="button"> Войти через ВКонтакте </button>
+                <button class="button_yandex" type="button"> Войти через Яндекс </button>
+                <label for="login" class="text_login_password"> Логин </label>
+                <input type="text" id="login" autocomplete="username" placeholder="Введите логин" required aria-describedby="login-error">
+                <span class="error" id="login-error" role="alert" aria-live="polite"></span>
+                <label for="password" class="text_login_password"> Пароль </label>
+                <input type="password" id="password" autocomplete="current-password" placeholder="Введите пароль" required aria-describedby="password-error">
+                <span class="error" id="password-error" role="alert" aria-live="polite"></span>
+                <label id="text_checkbox"> 
+                    <input type="checkbox" id="checkbox"> Сохранить сессию 
+                </label>
+                <button class="button" id="glow"> Войти </button>
+                <p id="message" class="message"></p>
+            </form>
+        </main>
+        <footer class="footer">
+            <a href="/" class="text_footer"> О нас </a>
+            <a hef="/" class="text_footer"> Контакты </a>
+        </footer>
+    </body>
+</html>
